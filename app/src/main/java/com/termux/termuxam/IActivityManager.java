@@ -244,7 +244,7 @@ class IActivityManager {
 
 
     int startActivityAsUser(Intent intent, String resolvedType, int flags, Bundle options, int userId) throws InvocationTargetException {
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S || Build.VERSION.SDK_INT == Build.VERSION_CODES.S_V2)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
             Workarounds.apply(true, false, false);
 
         return (Integer) getStartActivityAsUserMethod().invoke(
